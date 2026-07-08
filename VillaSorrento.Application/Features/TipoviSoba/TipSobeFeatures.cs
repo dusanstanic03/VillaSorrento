@@ -47,6 +47,10 @@ public class TipSobeFeaturesHandler :
     {
         var tip = _uow.TipoviSoba.GetById(request.Id);
         if (tip is null) return Task.FromResult(false);
+        if (_uow.Sobe.Find(s => s.TipSobeId == request.Id).Any())
+        {
+            throw new InvalidOperationException("Tip sobe se ne moze obrisati jer postoje sobe koje su tog tipa");
+        }
         _uow.TipoviSoba.Remove(tip);
         _uow.SaveChanges();
         return Task.FromResult(true);

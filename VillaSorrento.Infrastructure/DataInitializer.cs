@@ -14,7 +14,7 @@ public static class DataInitializer
             return;
         }
 
-        var admin1 = new User { Username = "admin1", Password = "admin1", Uloga = "admin", BrojIsprave = "111", BrojTelefona = "0601111111" };
+        var admin1 = new User { Username = "admin", Password = "admin", Uloga = "admin", BrojIsprave = "111", BrojTelefona = "0601111111" };
         var admin2 = new User { Username = "admin2", Password = "admin2", Uloga = "admin", BrojIsprave = "222", BrojTelefona = "060222222" };
         var klijent1 = new User { Username = "klijent1", Password = "klijent1", Uloga = "klijent", BrojIsprave = "333", BrojTelefona = "0603333333" };
 

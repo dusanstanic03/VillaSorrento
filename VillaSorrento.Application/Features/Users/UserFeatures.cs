@@ -38,7 +38,7 @@ public class UserFeaturesHandler :
     }
 
     public Task<UserDto> Handle(RegisterUserCommand request, CancellationToken cancellationToken) =>
-        CreateUser(request.Username, request.Password, request.BrojIsprave, request.BrojTelefona, "KLIJENT");
+        CreateUser(request.Username, request.Password, request.BrojIsprave, request.BrojTelefona, "klijent");
 
     public Task<UserDto> Handle(CreateUserByAdminCommand request, CancellationToken cancellationToken) =>
         CreateUser(request.Username, request.Password, request.BrojIsprave, request.BrojTelefona, request.Uloga);
@@ -66,6 +66,11 @@ public class UserFeaturesHandler :
         if (user is null)
         {
             return Task.FromResult(false);
+        }
+
+        if (_uow.Rezervacije.Find(r => r.UserId == request.Id).Any())
+        {
+            throw new InvalidOperationException("User se ne moze obrisati jer postoje rezervacije vezane za tog user-a.");
         }
 
         _uow.Users.Remove(user);

@@ -63,6 +63,12 @@ public class SobaFeaturesHandler :
     {
         var soba = _uow.Sobe.GetById(request.Id);
         if (soba is null) return Task.FromResult(false);
+
+        if (_uow.StavkeRezervacije.Find(st => st.SobaId == request.Id).Any())
+        {
+            throw new InvalidOperationException("Soba se ne moze obrisati jer postoji u stavci rezervacije.");
+        }
+
         _uow.Sobe.Remove(soba);
         _uow.SaveChanges();
         return Task.FromResult(true);

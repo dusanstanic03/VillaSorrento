@@ -14,6 +14,7 @@ public class UnitOfWork : IUnitOfWork
     private IRepository<Gost>? _gosti;
     private IRezervacijaRepository? _rezervacije;
     private IRepository<Placanje>? _placanja;
+    private IRepository<StavkaRezervacije>? _stavkeRezervacije;
 
     public UnitOfWork(VillaSorrentoContext context)
     {
@@ -27,6 +28,8 @@ public class UnitOfWork : IUnitOfWork
     public IRepository<Gost> Gosti => _gosti ??= new Repository<Gost>(_context);
     public IRezervacijaRepository Rezervacije => _rezervacije ??= new RezervacijaRepository(_context);
     public IRepository<Placanje> Placanja => _placanja ??= new Repository<Placanje>(_context);
+    public IRepository<StavkaRezervacije> StavkeRezervacije => _stavkeRezervacije ??= new Repository<StavkaRezervacije>(_context);
+
 
     public int SaveChanges() => _context.SaveChanges();
 

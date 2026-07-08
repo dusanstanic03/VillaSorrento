@@ -1,3 +1,6 @@
 <Solution>
   <Project Path="VillaSorrento.API/VillaSorrento.API.csproj" />
+  <Project Path="VillaSorrento.Application/VillaSorrento.Application.csproj" />
+  <Project Path="VillaSorrento.Domain/VillaSorrento.Domain.csproj" />
+  <Project Path="VillaSorrento.Infrastructure/VillaSorrento.Infrastructure.csproj" />
 </Solution>

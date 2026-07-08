@@ -11,6 +11,7 @@ public interface IUnitOfWork : IDisposable
     IRepository<Gost> Gosti { get; }
     IRezervacijaRepository Rezervacije { get; }
     IRepository<Placanje> Placanja { get; }
+    IRepository<StavkaRezervacije> StavkeRezervacije { get; }
 
     int SaveChanges();
 }
