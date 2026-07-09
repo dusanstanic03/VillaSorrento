@@ -17,7 +17,7 @@ namespace VillaSorrento.API.Controllers
             _mediator = mediator;
         }
 
-        [HttpPut("azuriraj-proizvod/{Long : Id}")]
+        [HttpPut("azuriraj-proizvod/{id:long}")]
         public async Task<IActionResult> Update(long id, ProizvodDTO request)
         {
             var result = await _mediator.Send(new UpdateProizvodCommand(id, request.Naziv, request.Cena));
