@@ -84,4 +84,11 @@ public static class DtoMapper
         StavkeRezervacije = rezervacija.StavkeRezervacije.Select(ToDto).ToList(),
         Placanja = rezervacija.Placanja.Select(ToDto).ToList()
     };
+
+    public static ProizvodDTO ToDto(Proizvod p) => new()
+    {
+        Id = p.Id,
+        Naziv = p.Naziv,
+        Cena = p.Cena
+    };
 }

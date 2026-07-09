@@ -17,6 +17,7 @@ public class VillaSorrentoContext : DbContext
     public DbSet<Rezervacija> Rezervacije => Set<Rezervacija>();
     public DbSet<StavkaRezervacije> StavkeRezervacije => Set<StavkaRezervacije>();
     public DbSet<Placanje> Placanja => Set<Placanje>();
+    public DbSet<Proizvod> Proizvodi => Set<Proizvod>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -107,6 +108,14 @@ public class VillaSorrentoContext : DbContext
                 .WithMany(x => x.Placanja)
                 .HasForeignKey(x => x.RezervacijaId)
                 .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<Proizvod>(entity =>
+        {
+            entity.HasKey(x => x.Id);
+            entity.HasIndex(x => x.Naziv).IsUnique();
+            entity.Property(x => x.Naziv).IsRequired().HasMaxLength(100);
+            entity.Property(x => x.Cena).IsRequired();
         });
     }
 }

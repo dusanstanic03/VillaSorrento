@@ -17,7 +17,7 @@ namespace VillaSorrento.Infrastructure.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.0-preview.4.25258.110")
+                .HasAnnotation("ProductVersion", "10.0.9")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -90,6 +90,30 @@ namespace VillaSorrento.Infrastructure.Migrations
                     b.HasIndex("RezervacijaId");
 
                     b.ToTable("Placanja");
+                });
+
+            modelBuilder.Entity("VillaSorrento.Domain.Entities.Proizvod", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<double>("Cena")
+                        .HasColumnType("float");
+
+                    b.Property<string>("Naziv")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Naziv")
+                        .IsUnique();
+
+                    b.ToTable("Proizvodi");
                 });
 
             modelBuilder.Entity("VillaSorrento.Domain.Entities.Rezervacija", b =>

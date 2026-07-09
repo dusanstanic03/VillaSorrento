@@ -24,8 +24,13 @@ public static class DataInitializer
         var trokrevetnaPm = new TipSobe { Naziv = "trokrevetna pm", Opis = "Trokrevetna soba sa pogledom na more", Kapacitet = 3 };
         var dvokrevetnaDeluxe = new TipSobe { Naziv = "dvokrevetna deluxe", Opis = "Deluxe dvokrevetna soba", Kapacitet = 2 };
 
+        var proizvod1 = new Proizvod { Naziv = "Proizvod1", Cena = 100.00 };
+        var proizvod2 = new Proizvod { Naziv = "Proizvod2", Cena = 200.00 };
+
+
         context.Users.AddRange(admin1, admin2, klijent1);
         context.TipoviSoba.AddRange(jednokrevetnaBp, dvokrevetnaBp, dvokrevetnaPm, trokrevetnaPm, dvokrevetnaDeluxe);
+        context.Proizvodi.AddRange(proizvod1, proizvod2);
         context.Sobe.AddRange(
             new Soba { Opis = "Dvokrevetna sa pogledom na more", Cena = 120.00, JedinicaMere = "noc", Dostupna = true, TipSobe = dvokrevetnaPm, SlikaUrl = "dvokrevetna_pm.jpg" },
             new Soba { Opis = "Jednokrevetna bez pogleda na more", Cena = 80.00, JedinicaMere = "noc", Dostupna = true, TipSobe = jednokrevetnaBp, SlikaUrl = "jednokrevetna_bp.jpg" },

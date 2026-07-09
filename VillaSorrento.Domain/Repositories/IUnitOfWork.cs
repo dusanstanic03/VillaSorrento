@@ -12,6 +12,7 @@ public interface IUnitOfWork : IDisposable
     IRezervacijaRepository Rezervacije { get; }
     IRepository<Placanje> Placanja { get; }
     IRepository<StavkaRezervacije> StavkeRezervacije { get; }
+    IRepository<Proizvod> Proizvodi { get; }
 
     int SaveChanges();
 }
